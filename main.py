@@ -11,14 +11,15 @@ Gate: UTF-8 text, 1-140 characters, not only whitespace.
 import os
 
 ENTRY = (
-    "Soft Landing Monday: at noon, hold a warm mug with both hands, "
-    "wiggle your toes in your coziest socks, and forgive the week in advance."
+    "Soft Landing Monday: at noon, cradle a warm mug in both hands, "
+    "wiggle your toes in your coziest socks, and pre-forgive the week."
 )
+MAX_CHARS = 140
 
 
 def main() -> None:
     text = ENTRY.strip()
-    assert 1 <= len(text) <= 140, len(text)
+    assert 1 <= len(text) <= MAX_CHARS, len(text)
     assert text and not text.isspace()
     text.encode("utf-8")
     assert "\n" not in text
